@@ -2,16 +2,18 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Контакты - Портфолио</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
-    <link rel="stylesheet" href="../style/styles.css">
+    <link rel="stylesheet" href="../style.css">
 </head>
 <body class="bg-light">
+    <a href="#main" class="skip-link">Перейти к основному содержимому</a>
+    
     <div class="container-fluid p-0">
         <!-- Header -->
-        <header class="bg-primary text-white py-4">
+        <header class="bg-primary text-white py-4" style="padding-top: calc(.75rem + env(safe-area-inset-top))!important;">
             <div class="container">
                 <div class="row align-items-center">
                     <div class="col">
@@ -23,31 +25,31 @@
         </header>
 
         <!-- Navigation -->
-        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" style="top: 0; padding-top: calc(.75rem + env(safe-area-inset-top));">
             <div class="container">
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-expanded="false" aria-controls="navbarNav" aria-label="Переключить навигацию">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav">
                         <li class="nav-item">
                             <a class="nav-link" href="../index.html">
-                                <i class="bi bi-house me-1"></i>Главная
+                                <i class="bi bi-house me-1" aria-hidden="true"></i>Главная
                             </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="projects.html">
-                                <i class="bi bi-folder me-1"></i>Проекты
+                                <i class="bi bi-folder me-1" aria-hidden="true"></i>Проекты
                             </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link" href="diary.html">
-                                <i class="bi bi-journal me-1"></i>Дневник
+                                <i class="bi bi-journal me-1" aria-hidden="true"></i>Дневник
                             </a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link active" href="contacts.html">
-                                <i class="bi bi-telephone me-1"></i>Контакты
+                            <a class="nav-link active" href="contacts.html" aria-current="page">
+                                <i class="bi bi-telephone me-1" aria-hidden="true"></i>Контакты
                             </a>
                         </li>
                     </ul>
@@ -56,42 +58,51 @@
         </nav>
 
         <!-- Main Content -->
-        <main class="container my-4">
+        <main class="container my-4" id="main">
             <div class="row">
                 <div class="col-lg-8">
                     <!-- Контактная форма -->
                     <div class="card shadow-sm mb-4">
                         <div class="card-header bg-light">
-                            <h3 class="card-title h4 mb-0">
-                                <i class="bi bi-envelope text-primary me-2"></i>
+                            <h2 class="card-title h4 mb-0">
+                                <i class="bi bi-envelope text-primary me-2" aria-hidden="true"></i>
                                 Свяжитесь со мной
-                            </h3>
+                            </h2>
                         </div>
                         <div class="card-body">
-                            <form id="contactForm">
+                            <form id="contactForm" novalidate>
                                 <div class="row">
                                     <div class="col-md-6 mb-3">
-                                        <label for="name" class="form-label">Имя <span class="text-danger">*</span></label>
-                                        <input type="text" class="form-control" id="name" required>
+                                        <label for="name" class="form-label">
+                                            Имя <span class="text-danger" aria-hidden="true">*</span>
+                                            <span class="visually-hidden">обязательное поле</span>
+                                        </label>
+                                        <input type="text" class="form-control" id="name" name="name" required aria-required="true">
                                         <div class="invalid-feedback">Пожалуйста, введите ваше имя</div>
                                     </div>
                                     <div class="col-md-6 mb-3">
-                                        <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
-                                        <input type="email" class="form-control" id="email" required>
+                                        <label for="email" class="form-label">
+                                            Email <span class="text-danger" aria-hidden="true">*</span>
+                                            <span class="visually-hidden">обязательное поле</span>
+                                        </label>
+                                        <input type="email" class="form-control" id="email" name="email" required aria-required="true">
                                         <div class="invalid-feedback">Пожалуйста, введите корректный email</div>
                                     </div>
                                 </div>
                                 <div class="mb-3">
-                                    <label for="subject" class="form-label">Тема</label>
-                                    <input type="text" class="form-control" id="subject">
+                                    <label for="subject" class="form-label">Тема сообщения</label>
+                                    <input type="text" class="form-control" id="subject" name="subject">
                                 </div>
                                 <div class="mb-3">
-                                    <label for="message" class="form-label">Сообщение <span class="text-danger">*</span></label>
-                                    <textarea class="form-control" id="message" rows="5" required></textarea>
+                                    <label for="message" class="form-label">
+                                        Сообщение <span class="text-danger" aria-hidden="true">*</span>
+                                        <span class="visually-hidden">обязательное поле</span>
+                                    </label>
+                                    <textarea class="form-control" id="message" name="message" rows="5" required aria-required="true"></textarea>
                                     <div class="invalid-feedback">Пожалуйста, введите ваше сообщение</div>
                                 </div>
                                 <button type="submit" class="btn btn-primary">
-                                    <i class="bi bi-send me-2"></i>Отправить сообщение
+                                    <i class="bi bi-send me-2" aria-hidden="true"></i>Отправить сообщение
                                 </button>
                             </form>
                         </div>
@@ -102,27 +113,30 @@
                     <!-- Контактная информация -->
                     <div class="card shadow-sm">
                         <div class="card-header bg-light">
-                            <h3 class="card-title h4 mb-0">
-                                <i class="bi bi-info-circle text-primary me-2"></i>
+                            <h2 class="card-title h4 mb-0">
+                                <i class="bi bi-info-circle text-primary me-2" aria-hidden="true"></i>
                                 Контакты
-                            </h3>
+                            </h2>
                         </div>
                         <div class="card-body">
                             <div class="contact-info mb-3">
-                                <i class="bi bi-envelope text-primary me-2"></i>
-                                <strong>Email:</strong> demidov.m.s@edu.mirea.ru
+                                <i class="bi bi-envelope text-primary me-2" aria-hidden="true"></i>
+                                <strong>Email:</strong> 
+                                <a href="mailto:demidov.m.s@edu.mirea.ru">demidov.m.s@edu.mirea.ru</a>
                             </div>
                             <div class="contact-info mb-3">
-                                <i class="bi bi-github text-primary me-2"></i>
-                                <strong>GitHub:</strong> demidovmaxim808-a11y
+                                <i class="bi bi-github text-primary me-2" aria-hidden="true"></i>
+                                <strong>GitHub:</strong> 
+                                <a href="https://github.com/demidovmaxim808-a11y">demidovmaxim808-a11y</a>
                             </div>
                             <div class="contact-info mb-3">
-                                <i class="bi bi-geo-alt text-primary me-2"></i>
+                                <i class="bi bi-geo-alt text-primary me-2" aria-hidden="true"></i>
                                 <strong>Адрес:</strong> Москва, Россия
                             </div>
                             <div class="contact-info">
-                                <i class="bi bi-telephone text-primary me-2"></i>
-                                <strong>Телефон:</strong> +7 (999) 999-99-99
+                                <i class="bi bi-telephone text-primary me-2" aria-hidden="true"></i>
+                                <strong>Телефон:</strong> 
+                                <a href="tel:+79999999999">+7 (999) 999-99-99</a>
                             </div>
                         </div>
                     </div>
@@ -131,7 +145,7 @@
         </main>
 
         <!-- Footer -->
-        <footer class="bg-dark text-white py-4 mt-5">
+        <footer class="bg-dark text-white py-4 mt-5" style="padding-bottom: calc(1rem + env(safe-area-inset-bottom))!important;">
             <div class="container">
                 <div class="row align-items-center">
                     <div class="col-md-6">
@@ -159,11 +173,14 @@
             // Сброс предыдущих ошибок
             [name, email, message].forEach(field => {
                 field.classList.remove('is-invalid');
+                field.setAttribute('aria-invalid', 'false');
             });
             
             // Проверка имени
             if (!name.value.trim()) {
                 name.classList.add('is-invalid');
+                name.setAttribute('aria-invalid', 'true');
+                name.setAttribute('aria-describedby', 'name-error');
                 valid = false;
             }
             
@@ -171,20 +188,50 @@
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailRegex.test(email.value)) {
                 email.classList.add('is-invalid');
+                email.setAttribute('aria-invalid', 'true');
+                email.setAttribute('aria-describedby', 'email-error');
                 valid = false;
             }
             
             // Проверка сообщения
             if (!message.value.trim()) {
                 message.classList.add('is-invalid');
+                message.setAttribute('aria-invalid', 'true');
+                message.setAttribute('aria-describedby', 'message-error');
                 valid = false;
             }
             
             if (valid) {
                 // В реальном приложении здесь был бы AJAX-запрос
-                alert('Сообщение отправлено! Спасибо за ваше обращение.');
+                const alertDiv = document.createElement('div');
+                alertDiv.className = 'alert alert-success mt-3';
+                alertDiv.setAttribute('role', 'alert');
+                alertDiv.setAttribute('aria-live', 'polite');
+                alertDiv.innerHTML = '<strong>Успешно!</strong> Сообщение отправлено! Спасибо за ваше обращение.';
+                
+                document.getElementById('contactForm').prepend(alertDiv);
                 document.getElementById('contactForm').reset();
+                
+                // Удаляем уведомление через 5 секунд
+                setTimeout(() => {
+                    alertDiv.remove();
+                }, 5000);
             }
+        });
+
+        // Динамическое добавление aria-describedby для полей с ошибками
+        document.querySelectorAll('.form-control').forEach(field => {
+            field.addEventListener('invalid', function() {
+                const errorId = this.id + '-error';
+                let errorElement = document.getElementById(errorId);
+                if (!errorElement) {
+                    errorElement = document.createElement('div');
+                    errorElement.id = errorId;
+                    errorElement.className = 'invalid-feedback';
+                    this.parentNode.appendChild(errorElement);
+                }
+                this.setAttribute('aria-describedby', errorId);
+            });
         });
     </script>
 </body>

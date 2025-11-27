@@ -5,21 +5,148 @@
     box-sizing: border-box;
 }
 
+:root {
+    color-scheme: light dark;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+    --space-xl: 3rem;
+}
+
+html, body {
+    height: 100%;
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     line-height: 1.6;
     color: #2c3e50;
+    background: #f8fafc;
+}
+
+/* Skip link для доступности */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100%;
+    z-index: 10000;
+    padding: .5rem .75rem;
+    background: #111;
+    color: #fff;
+    border-radius: .5rem;
+    text-decoration: none;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+    top: 1rem;
+}
+
+/* Видимый фокус */
+:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+}
+
+a, button, input, textarea {
+    outline-offset: 2px;
+}
+
+/* Крупные цели на устройствах с touch */
+@media (pointer: coarse) {
+    .btn, .nav-link {
+        min-height: 44px;
+        padding: .75rem 1rem !important;
+    }
+}
+
+/* Адаптивные изображения */
+.responsive-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hero-photo {
+    width: min(300px, 80vw);
+    height: auto;
+    object-fit: cover;
+}
+
+/* Picture element */
+picture {
+    display: block;
+}
+
+/* Retina изображения */
+.retina-image {
+    width: 100px;
+    height: 100px;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Object-fit демонстрация */
+.object-fit-cover {
+    object-fit: cover;
+}
+
+.object-fit-contain {
+    object-fit: contain;
+    background: #f1f5f9;
+}
+
+.object-fit-fill {
+    object-fit: fill;
+}
+
+/* Адаптивная галерея проектов */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: var(--space-lg);
+    container-type: inline-size;
+}
+
+@container (min-width: 640px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@container (min-width: 960px) {
+    .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 /* Карточки проектов */
 .project-card {
     transition: transform 0.3s ease, box-shadow 0.3s ease;
     cursor: pointer;
+    min-width: 0;
 }
 
 .project-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.project-card .card-title,
+.project-card .card-text {
+    overflow-wrap: anywhere;
+}
+
+/* Плавные размеры */
+.section-title {
+    font-size: clamp(1.5rem, 1.1rem + 2vw, 2rem);
+}
+
+.hero-greeting {
+    font-size: clamp(1.25rem, 1rem + 1.2vw, 1.8rem);
+}
+
+main {
+    padding-inline: clamp(.75rem, .5rem + 1vw, 2rem);
 }
 
 /* Таймлайн для дневника */
@@ -82,6 +209,42 @@ body {
     margin-bottom: 15px;
 }
 
+/* Снижение движения */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+    
+    .project-card:hover {
+        transform: none;
+    }
+}
+
+/* Повышенный контраст */
+@media (prefers-contrast: more) {
+    .btn, .card {
+        box-shadow: inset 0 0 0 2px #fff;
+    }
+}
+
+/* Темная тема */
+@media (prefers-color-scheme: dark) {
+    body {
+        background-color: #0f172a;
+        color: #e2e8f0;
+    }
+    
+    .card {
+        background: #1e293b;
+        color: #e2e8f0;
+    }
+    
+    .bg-light {
+        background-color: #334155 !important;
+    }
+}
+
 /* Адаптивность */
 @media (max-width: 768px) {
     .timeline {
@@ -96,6 +259,10 @@ body {
     
     .timeline-marker i {
         font-size: 0.8rem;
+    }
+    
+    .hero-photo {
+        width: min(250px, 70vw);
     }
 }
 
@@ -135,4 +302,36 @@ body {
     background: inherit;
     border-radius: 50%;
     opacity: 0.8;
+}
+
+/* Визуально скрытый текст */
+.visually-hidden {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+/* Дополнительные стили для Bootstrap */
+.card {
+    border: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+.progress {
+    border-radius: 10px;
+}
+
+.progress-bar {
+    border-radius: 10px;
 }
